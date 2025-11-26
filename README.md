@@ -1,16 +1,12 @@
 #todo
-openmaps spots
-0auth 
 
+0auth +
+salt password
 
 users->details->add to my favourite friends (hidden) ?
-dashboard grid -> find game for me
 dashboard-> find filters
 dashboard-> events in my favourite places
-Add notifications for every request 
-alert create event max participans< participans 
-Spots raiting 
-Spots <- avaialability vol 2>
+
 
 styles
 My games -> User                                   - done
@@ -21,9 +17,17 @@ users-> details -> owned games                     - done
 users -> find player?                              - done
 USers-> my friends for user                        - done
 users-> details -> actions: CRUD my friends        - done
-favourite spots -> User                            - in_progress
+openmaps spots                                     - done
+favourite spots -> User                            - done
+night/day design                                   - done
 
 
+Spots <- avaialability vol 2>
+Spots raiting
+
+Add notifications for every request 
+alert create event max participans< participans 
+dashbaord -> customizable dashboard 
 
 
 All games -> Admin

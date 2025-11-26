@@ -54,7 +54,7 @@ export class EventFormComponent implements OnInit {
       this.eventService.getEventById(id).subscribe((event) => {
         this.eventForm.patchValue(event);
         this.eventForm.get('gameIds').patchValue(event.games.map(game=>game.id));
-        this.eventForm.get('participantsIds').patchValue(event.participants.map(user=>user.id));
+        this.eventForm.get('playersIds').patchValue(event.participants.map(user=>user.id));
         this.eventForm.get('spotId').patchValue(event.spot.id);
       });
     }
@@ -88,7 +88,7 @@ export class EventFormComponent implements OnInit {
       organizerId: [''],
       gameIds: [''],
       isPrivate: [false],
-      participantsIds: [],
+      playersIds: [],
     });
   }
 }

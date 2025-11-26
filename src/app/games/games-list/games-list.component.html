@@ -33,10 +33,14 @@
   <ng-container matColumnDef="actions">
     <th mat-header-cell *matHeaderCellDef> Actions </th>
     <td mat-cell *matCellDef="let game">
-      <button mat-button color="primary" *ngIf="isAllGamesPage && !userHasGame(game.id)" (click)="assignGame(game.id)">Assign</button>
+      <p *ngIf="isAllGamesPage && userHasGame(game.id)">Assigend!</p>
+      <button mat-button color="primary" *ngIf="isAllGamesPage && !userHasGame(game.id)"
+        (click)="assignGame(game.id)">Assign</button>
       <button mat-button color="primary" *ngIf="!isAllGamesPage" (click)="unassignGame(game.id)">Unassign</button>
-      <button mat-button color="primary" *ngIf="!isAllGamesPage && !userHasGameInFavList(game.id)" (click)="addGameToFav(game.id)">Add to fav</button>
-      <button mat-button color="primary" *ngIf="!isAllGamesPage && userHasGameInFavList(game.id)" (click)="removeGameFromFav(game.id)">Remove from fav</button>
+      <button mat-button color="primary" *ngIf="!isAllGamesPage && !userHasGameInFavList(game.id)"
+        (click)="addGameToFav(game.id)">Add to fav</button>
+      <button mat-button color="primary" *ngIf="!isAllGamesPage && userHasGameInFavList(game.id)"
+        (click)="removeGameFromFav(game.id)">Remove from fav</button>
       <button mat-button color="primary" *ngIf="isUserAdmin" (click)="editGame(game.id)">Edit</button>
       <button mat-button color="warn" *ngIf="isUserAdmin" (click)="deleteGame(game.id)">Delete</button>
     </td>

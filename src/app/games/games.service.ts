@@ -24,7 +24,7 @@ export class GamesService {
   getUserFavGames(userId:number):Observable<Game[]>{
     // // todo add to header auth token to get my games
     // should game list be private?
-    return this.http.get<Game[]>(`${API_URL.USERS}/${userId}/fav-games`);
+    return this.http.get<Game[]>(`${API_URL.USERS}/${userId}/my-games`);
   }
 
   getGameById(id: number): Observable<Game> {

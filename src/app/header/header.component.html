@@ -11,6 +11,13 @@
       <li><a routerLink="/events">Events</a></li>
       <li><a routerLink="/spots">Spots</a></li>
       <li><a routerLink="/users">Users</a></li>
+      <li class="theme-toggle">
+        <button (click)="toggleTheme()" [attr.aria-label]="'Toggle ' + (theme$|async) + ' mode'">
+          <span *ngIf="theme$|async as theme">
+            {{ theme === 'light' ? '🌙' : '☀️' }}
+          </span>
+        </button>
+      </li>
     </ul>
   </nav>
 </header>

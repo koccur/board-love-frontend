@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { UsersService } from '../users/users.service';
+import { ThemeService, Theme } from '../theme.service';
 import { Observable } from 'rxjs';
 import { User } from '../users/users.model';
 
@@ -12,7 +13,17 @@ import { User } from '../users/users.model';
 })
 export class HeaderComponent {
   loggedUser$:Observable<User>;
-  constructor(private userService:UsersService) {
-  this.loggedUser$ = this.userService.getMyData();
+  theme$: Observable<Theme>;
+  
+  constructor(
+    private userService: UsersService,
+    private themeService: ThemeService
+  ) {
+    this.loggedUser$ = this.userService.getMyData();
+    this.theme$ = this.themeService.theme$;
+  }
+
+  toggleTheme(): void {
+    this.themeService.toggleTheme();
   }
 }

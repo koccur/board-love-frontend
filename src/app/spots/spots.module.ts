@@ -6,6 +6,8 @@ import { SpotDetailsComponent } from './spot-details/spot-details.component';
 import { SpotFormComponent } from './spot-form/spot-form.component';
 import { RouterModule, Routes } from '@angular/router';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { LeafletModule } from '@asymmetrik/ngx-leaflet';
+
 
 const routes: Routes = [
   { path: '', component: SpotListComponent },  // List of spots
@@ -17,6 +19,7 @@ const routes: Routes = [
   declarations: [SpotsComponent, SpotListComponent, SpotDetailsComponent, SpotFormComponent],
   imports: [
     CommonModule,
+    LeafletModule,
     RouterModule.forChild(routes),
     ReactiveFormsModule,
     FormsModule,

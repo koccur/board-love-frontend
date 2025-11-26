@@ -1,1 +1,116 @@
-dashboard
+<main class="command-center-container">
+    <h2>Command Center</h2>
+    <button (click)="toggleGeolocation()" [ngClass]="{
+                'geo-on': isGeolocationOn, 
+                'geo-off': !isGeolocationOn
+            }">
+        {{ isGeolocationOn ? 'Geolocation on' : 'Geolocation off' }}
+    </button>
+
+    <div class="dashboard-grid">
+        <section class="dashboard-section is-open">
+            <p *ngIf="!isGeolocationOn">Need geolocation to works</p>
+            <div class="section-header" role="button" tabindex="0" [ngClass]="{'disabled':!isGeolocationOn}">
+                <div class="header-title" >
+                    <i class="fa-solid fa-gamepad section-icon"></i>
+                    <h3>Games in Your Area</h3>
+                    <div class="toggle-switch-container">
+                        <label class="switch">
+                            <input type="checkbox" [(ngModel)]="isCheckedGamesDistance"
+                                (change)="updateDistance(isCheckedGamesDistance)">
+                            <span class="slider"></span>
+                        </label>
+                        <span class="switch-label">{{ isCheckedGamesDistance ? '5 KM' : '25 KM' }}</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="section-content-wrapper">
+                <div class="section-content">
+                    <ul class="event-list" [ngClass]="{
+                'geo-on': isGeolocationOn, 
+                'geo-off': !isGeolocationOn
+            }">
+                        <ng-container *ngIf="eventsInArea$ | async as eventsInArea">
+                            <li *ngFor="let event of eventsInArea">
+                                {{event.title}},
+                                <span class="event-distance">{{event.distance| number }}km away</span>
+                                <em>{{event.date | date }}</em>
+                            </li>
+                        </ng-container>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="dashboard-section">
+            <div class="section-header" role="button" tabindex="0">
+                <div class="header-title">
+                    <i class="fa-solid fa-users section-icon"></i>
+                    <h3>My Friends' Events</h3>
+                    <div class="toggle-switch-container">
+                        <label class="switch">
+                            <input type="checkbox" [(ngModel)]="isCheckedGamesFriendsDate"
+                                (change)="updateFriendsEventsDate()">
+                            <span class="slider"></span>
+                        </label>
+                        <span class="switch-label">{{ isCheckedGamesFriendsDate ? '7 days' : '24 H' }}</span>
+                    </div>
+                    </div>
+            </div>
+
+            <div class="section-content-wrapper">
+                <div class="section-content">
+                    <ul class="event-list">
+                        <ng-container *ngIf="friendsEvents$ | async as friendsEvents">
+                            <li *ngFor="let event of friendsEvents">
+                                {{event.title}},
+                                <em>{{event.date | date }}</em>
+                            </li>
+                        </ng-container>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="dashboard-section">
+            <div class="section-header" role="button" tabindex="0">
+                <div class="header-title">
+                    <i class="fa-solid fa-star section-icon"></i>
+                    <h3>Spots in yours area</h3>
+                </div>
+                <i class="fa-solid fa-chevron-down toggle-icon"></i>
+            </div>
+
+            <div class="section-content-wrapper">
+                <div class="section-content">
+                    <ul class="event-list">
+                        <li><strong>Klements Bar</strong>LAN Party</li>
+                        <li><strong>PUGB story</strong>Playtest</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="dashboard-section">
+            <div class="section-header" role="button" tabindex="0">
+                <div class="header-title">
+                    <i class="fa-solid fa-star section-icon"></i>
+                    <h3>Events with games from My Wishlist</h3>
+                </div>
+                <i class="fa-solid fa-chevron-down toggle-icon"></i>
+            </div>
+
+            <div class="section-content-wrapper">
+                <div class="section-content">
+                    <ul class="event-list">
+                        <li><strong>Cyberpunk 2077:</strong> LAN Party - <em>July 20</em></li>
+                        <li><strong>The Witcher: Old World:</strong> Playtest - <em>August 1</em></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </div>

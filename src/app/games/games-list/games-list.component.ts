@@ -125,5 +125,6 @@ export class GamesListComponent {
       this.userFavGamesList = res.map(game=>game.id);
     });
     this.allGames$ = this.gameService.getGames();
+    this.showMyGames();
   }
 }

@@ -5,6 +5,7 @@ import { User } from "../users/users.model";
 export interface EventGame {
     date: string;
     description: string;
+    distance: string;
     games?: Game[];
     id: number;
     isPrivate:boolean;
@@ -22,7 +23,7 @@ export interface CreateEventDto {
     isPrivate:boolean;
     maxParticipants: number;
     organizerId: number;
-    participantsIds?: number[];
+    playersIds?: number[];
     spotId?: number;
     title: string;
 }
@@ -33,7 +34,7 @@ export interface UpdateEventDto {
     gameIds?: number;
     isPrivate:boolean;
     maxParticipants: number;
-    participantsIds?: number[];
+    playersIds?: number[];
     spotId?: number;
     title: string;
 }

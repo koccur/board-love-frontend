@@ -8,11 +8,18 @@ import { CreateEventDto, EventGame, UpdateEventDto } from './events.model';
   providedIn: 'root'
 })
 export class EventService {
+  constructor(private http: HttpClient) { }
 
-  constructor(private http: HttpClient) {}
+  getEvents(distance?: number, userLat?: number, userLng?: number): Observable<EventGame[]> {
+    if (distance && userLat && userLng) {
+      return this.http.get<EventGame[]>(`${API_URL.EVENTS}/new?distance=${distance}&userLat=${userLat}&userLng=${userLng}`);
+    } else {
+      return this.http.get<EventGame[]>(API_URL.EVENTS);
+    }
+  }
 
-  getEvents(): Observable<EventGame[]> {
-    return this.http.get<EventGame[]>(API_URL.EVENTS);
+  getEventsByFriendsList(mockUserId: number, daysFromToday: number): Observable<EventGame[]> {
+    return this.http.get<EventGame[]>(`${API_URL.EVENTS}/byUserFriends/${mockUserId}?days=${daysFromToday}`);
   }
 
   getEventById(id: number): Observable<EventGame> {

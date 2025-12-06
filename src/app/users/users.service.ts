@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { map, Observable, of, ReplaySubject, Subject } from 'rxjs';
 import { API_URL } from '../app.config';
-import { FriendUser, User } from './users.model';
+import { CreateUserDto, FriendUser, User } from './users.model';
 import { Game } from '../games/game.model';
 import { Spot } from '../spots/spots.model';
 
@@ -15,9 +15,9 @@ export class UsersService {
   // fix to user userLoggedData instead of temp;
   private userLoggedData: ReplaySubject<Partial<User>> = new ReplaySubject(1);
   constructor(private http: HttpClient) {
-    this.userLoggedData.next(
-      { id: 1, username: 'John Connor', email: 'john@connor.doe.com' }
-    )
+    // this.userLoggedData.next(
+    //   { id: 1, username: 'John Connor', email: 'john@connor.doe.com' }
+    // )
   }
 
   getUsers(usersName: string): Observable<User[]> {
@@ -28,9 +28,13 @@ export class UsersService {
     return this.http.get<FriendUser>(`${API_URL.USERS}/${id}`);
   }
 
-  createUser(user: User): Observable<User> {
-    return this.http.post<User>(API_URL.USERS, user);
+  // example data
+  // { "email":"johnConnor54321@test4321.com","username":"JohnConnor54321","password":"test1"}
+  createUser(user: CreateUserDto): Observable<{message:string}> {
+    return this.http.post<{message:string}>(API_URL.USERS, user);
   }
+
+
 
   updateUser(id: number, user: User): Observable<User> {
     return this.http.put<User>(`${API_URL.USERS}/${id}`, user);

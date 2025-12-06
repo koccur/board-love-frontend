@@ -3,8 +3,9 @@ import { provideRouter } from '@angular/router';
 
 import { routes } from './app.routes';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { MAT_DATE_FORMATS, MAT_DATE_LOCALE, provideNativeDateAdapter } from '@angular/material/core';
+import { authInterceptor } from './auth/auth.interceptor';
 
 const EUROPEAN_DATE_FORMATS = {
   parse: {
@@ -20,10 +21,10 @@ const EUROPEAN_DATE_FORMATS = {
 
 export const appConfig: ApplicationConfig = {
   providers: [provideZoneChangeDetection({ eventCoalescing: true }),
-  provideHttpClient(),
   provideNativeDateAdapter(),
   { provide: MAT_DATE_LOCALE, useValue: 'en-GB' },
   { provide: MAT_DATE_FORMATS, useValue: EUROPEAN_DATE_FORMATS },
+  provideHttpClient(withInterceptors([authInterceptor])),
   provideRouter(routes), provideAnimationsAsync(), provideAnimationsAsync()]
 };
 export const prefix = 'http://localhost:3000';
@@ -32,4 +33,5 @@ export const API_URL = {
   GAMES: `${prefix}/games`,
   USERS: `${prefix}/users`,
   SPOTS: `${prefix}/spots`,
+  AUTH: `${prefix}/auth`
 }

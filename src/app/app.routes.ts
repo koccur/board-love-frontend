@@ -9,5 +9,6 @@ export const routes: Routes = [
     { path: 'events', loadChildren: () => import('./events/events.module').then(m => m.EventsModule) },
     { path: 'spots', loadChildren: () => import('./spots/spots.module').then(m => m.SpotsModule) },
     { path: 'users', loadChildren: () => import('./users/users.module').then(m => m.UsersModule) },
+    { path: 'auth', loadChildren: () => import('./auth/auth.module').then(m => m.AuthModule) },
     { path: '**', component: PageNotFoundComponent } // Handle 404 Not Found
 ];

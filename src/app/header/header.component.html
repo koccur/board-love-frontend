@@ -1,7 +1,8 @@
 <header>
   <nav>
     <ul>
-      <li><a routerLink="/dashboard" routerLinkActive="active">Dashboard</a></li>
+      <li><a routerLink="/dashboard"
+           routerLinkActive="active">Dashboard</a></li>
       <ng-container *ngIf="loggedUser$|async as loggedUser; else demoVersion">
         <li><a [routerLink]="'/games/user/'+loggedUser.id">My games</a></li>
       </ng-container>
@@ -12,12 +13,20 @@
       <li><a routerLink="/spots">Spots</a></li>
       <li><a routerLink="/users">Users</a></li>
       <li class="theme-toggle">
-        <button (click)="toggleTheme()" [attr.aria-label]="'Toggle ' + (theme$|async) + ' mode'">
+        <button (click)="toggleTheme()"
+                [attr.aria-label]="'Toggle ' + (theme$|async) + ' mode'">
           <span *ngIf="theme$|async as theme">
             {{ theme === 'light' ? '🌙' : '☀️' }}
           </span>
         </button>
       </li>
+    </ul>
+    <ul>
+      <!-- todo fix links -->
+      <li><a routerLink="/login"
+           routerLinkActive="active">Login</a></li>
+      <li><a routerLink="/register"
+           routerLinkActive="active">Register</a></li>
     </ul>
   </nav>
 </header>

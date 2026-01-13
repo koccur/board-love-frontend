@@ -14,7 +14,6 @@ export class AuthService {
   ) { }
   //  {"email":"johnConnor12@test11.com","password":"test1"}
   loginUser(email: string, password: string): Observable<string> {
-    debugger;
     return this.http.post<string>(`${API_URL.AUTH}/login`, { email, password }).pipe(tap((response: any) => {
       debugger;
       this.setCookie(this.tokenKey, response.accessToken, 1); 

@@ -1,0 +1,9 @@
+{
+	"editor.defaultFormatter": "esbenp.prettier-vscode",
+	"[html]": {
+		"editor.defaultFormatter": "vscode.html-language-features"
+	},
+	"html.format.wrapAttributes": "force-aligned",
+	"html.format.wrapLineLength": 200,
+	"editor.formatOnSave": true
+}

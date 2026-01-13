@@ -1,8 +1,5 @@
 #todo
 
-0auth +
-salt password
-
 users->details->add to my favourite friends (hidden) ?
 dashboard-> find filters
 dashboard-> events in my favourite places
@@ -20,6 +17,8 @@ users-> details -> actions: CRUD my friends        - done
 openmaps spots                                     - done
 favourite spots -> User                            - done
 night/day design                                   - done
+0auth                                              - done
+salt password                                      - done
 
 
 Spots <- avaialability vol 2>
